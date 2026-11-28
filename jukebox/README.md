@@ -137,6 +137,7 @@ mains limiter (`Limiter1`) is Off in preset #37 (see Design). No DriveRack chang
 | Plugin instead? | **No** (reviewed 2026-10-25): a VirtualDJ plugin's API is `SendCommand`/`GetInfo` - VDJScript, the same select-then-act limit - and a crash would take VirtualDJ down mid-party. Portability isn't a goal. |
 | Where it runs | **An HA app on the Pi 5** (172.16.0.138). Nothing of ours runs on the MacBook - it only runs VirtualDJ. |
 | Who reaches it | **Internal only, no public URL.** Guests join the guest Wi-Fi. A separate LXC for the request page is a later option, not v1. |
+| Guest page isolation (Tony, 2026-11-28) | **The guest page goes in the app, and Tony accepts the risk.** While the Mosquitto access list has no effect, the app's MQTT login reaches every topic, so a bug in the request page could reach Ring's lock and alarm topics. The kiosk on the house LAN comes first. The alternatives were the page in its own LXC with no broker login, and waiting for [app-mosquitto#6](https://github.com/home-assistant/app-mosquitto/pull/6). |
 | Engine | **VirtualDJ (option A), not Music Assistant** - keep beatmatched Automix, driven by **posing as a VirtualDJ Remote** (add by path, proven 2026-10-25); Network Control as fallback. Every route into VirtualDJ checked 2026-10-25 shares the select-then-act model: Network Control, VirtualDJ Remote (skins run VDJScript), DJCEL's VirtualDJ-API-Python and VirtualDJ-MCP-Server (both thin wrappers over Network Control, GPL-3.0, must run on the MacBook). |
 | Remote protocol | **Tony is OK reverse-engineering the VirtualDJ Remote phone app** - a time-boxed side quest, not on the build's critical path. See below. |
 
@@ -161,7 +162,8 @@ TV (house LAN) ----------------------------------------> /tv           /
   party room is a remote for the house.
 - **The app gets no HA or Supervisor API access** (`homeassistant_api` and `hassio_api` off). It
   talks to HA only by publishing MQTT. A bug in the request page then reaches the app's own
-  container, not HA.
+  container, not HA. **Not true while the Mosquitto access list has no effect** (found
+  2026-10-26): such a bug also reaches every MQTT topic. Accepted, see Decided (2026-11-28).
 - **Request page closed outside party mode** - it answers only a "jukebox is off" page.
 - **Delivered like Kitchen Scanner:** its own GitHub app repository in the HA app store, so it gets
   update notices - not a `local_` app copied by hand.
@@ -398,17 +400,20 @@ wiki), so registering a script never runs it.
 - **Automix:** two decks now (Tony), and remove-after-play stays.
 - **MQTT isolation failed:** the Mosquitto app makes every login a superuser, so the access list
   has no effect. The `jukebox` login reaches every topic, Ring's included. Details are in homelab
-  PR #97, `jukebox/APPLY.md` Outcome. **Decide the alternative before any guest page.** The lead
-  option is a request page in its own LXC with no broker login.
-- **Freeze** (agreed with the coordinator): no live steps or app releases until homelab #97 merges.
+  PR #97, `jukebox/APPLY.md` Outcome. **Decided 2026-11-28:** the guest page goes in the app and
+  Tony accepts the risk (Decided table).
+  - Still true on Mosquitto app 7.1.3: the self-check logged `ACL check: OPEN` on 2026-11-28.
+  - The upstream fix is [app-mosquitto#6](https://github.com/home-assistant/app-mosquitto/pull/6) (open, unreviewed).
+  - When it ships, the existing access list starts enforcing. Re-check that it lists every MQTT login before taking that update.
+- ~~**Freeze**~~ lifted: homelab #97 merged 2026-10-26.
 - **Tony's open items:**
-  - The isolation choice.
-  - Whether to turn Mosquitto's (inert) Customize back off.
+  - ~~The isolation choice~~ - decided 2026-11-28.
+  - Whether to turn Mosquitto's (inert) Customize back off. Leaving it on means the access list works as soon as app-mosquitto#6 ships.
   - Network Control vs. the IoT VLAN.
   - Confirm the `mosquitto-jukebox` 1Password item is saved.
   - Delete the "ZZZ CLAUDE test" playlist.
   - Say whether two decks fixed the volume jumps.
-- **Next build, after #97:** the guest step, shaped by the research below, once isolation is decided.
+- **Next build:** the guest step (build order 4), kiosk first, shaped by the research below.
 
 ### Ideas from other jukeboxes and request apps (research, 2026-10-26)
 A web survey: TouchTunes, AMI, Rockbot, Soundtrack, Festify, Spotify Jam, SharePlay, Jukestar,
