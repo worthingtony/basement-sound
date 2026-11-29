@@ -455,8 +455,13 @@ wiki), so registering a script never runs it.
 - **Two-deck Automix:** on 2026-11-29 every song played on deck 1. Tony turned two decks back
   on (deck 2 preloaded the next song by 15:42), then chose one deck, VirtualDJ's recommended
   mode (Decided table, `automixDualDeck`).
-- **Next:** the first open-search pick from the iPad. It tests adding a song by its Apple id when
-  VirtualDJ's own search doesn't list it.
+- **First open-search picks, 2026-11-29 15:55** (Tony, iPad, one-deck Automix):
+  - Michael Jackson - Beat It, which isn't in `party`. Log: "found in VirtualDJ's search". It went
+    in as VirtualDJ's own entry, with tempo and key (139 BPM), at entry 4.
+  - The order was right: it was Tony's second waiting pick, so it went after his first one (Pet
+    Shop Boys, at entry 2), with a flow shift.
+  - Still not exercised: adding by Apple id alone, when VirtualDJ's search doesn't list the song.
+  - Cosmetic: the "nothing left to add" warning prints "(runway short by 0)" when the runway is full.
   GeniusDJ suggests songs from a seed song; it isn't a search. It's a candidate for autopilot's
   fallbacks, if the Remote protocol can reach its folder (not checked).
 
