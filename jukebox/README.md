@@ -119,7 +119,7 @@ Songs arrive at different loudness, and nobody will be riding the gain. Read fro
 | `automixRepeat` | `yes` live | `settings.xml` said `no`, but VirtualDJ writes it only on quit - read live values with `setting '<name>'` through Network Control. Moot while remove-played is on |
 | `automixMaxLength` | `480` | Set 2026-10-25 with Tony's OK (was `0`, no cap), read back |
 | `automixMode` | `smart` | |
-| `automixDualDeck` | `yes` | Set by Tony 2026-10-26 (was `no`, single-deck Automix). The aim: smoother levels at transitions. Read back live, `setting 'automixDualDeck'` = `yes`, with the next song preloaded on deck 2. The planner's `start` must then be 2 when the next song is already loaded |
+| `automixDualDeck` | `no` (decided) | **Back to one deck, Tony, 2026-11-29**: VirtualDJ calls two-deck Automix deprecated and recommends single-deck, and in single-deck mode guest picks can go straight after the song playing. History: set to `yes` 2026-10-26 to smooth levels at transitions (never confirmed by ear). On 2026-11-29 it was found off in effect (every song on deck 1) and turned back on at about 15:40. Not yet read back as `no`. The app works in both modes |
 | `writeHistory` | `yes` | ✅ |
 
 Later layers, if autogain isn't enough: a VirtualDJ master limiter, then the DriveRack - the
@@ -452,8 +452,9 @@ wiki), so registering a script never runs it.
     started. 0.4.1 now follows the audible deck: it counts from the song playing whether or not
     that song is still in the list, and warns when entries above it are being skipped.
   - Checked after the deploy: HA's Now playing matched deck 1 (Paul Lekakis), with 0 skipped.
-- **Seen, not yet asked:** Automix plays every song on deck 1. Deck 2 has held a stopped Lisa
-  Stansfield since the double-click, and before that it was empty. Is two-deck Automix still on?
+- **Two-deck Automix:** on 2026-11-29 every song played on deck 1. Tony turned two decks back
+  on (deck 2 preloaded the next song by 15:42), then chose one deck, VirtualDJ's recommended
+  mode (Decided table, `automixDualDeck`).
 - **Next:** the first open-search pick from the iPad. It tests adding a song by its Apple id when
   VirtualDJ's own search doesn't list it.
   GeniusDJ suggests songs from a seed song; it isn't a search. It's a candidate for autopilot's
