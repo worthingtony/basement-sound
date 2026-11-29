@@ -471,8 +471,22 @@ wiki), so registering a script never runs it.
     Summer, Kim Wilde and Paul Lekakis 40 each (the cap), Stacey Q 31, Generation X 4.
   - First wider pick, 16:27: Stacey Q - He Doesn't Understand ("beyond the catalogue"). *Ran out
     of songs* cleared.
-- **0.6.0 in review:** [#14](https://github.com/worthingtony/studio841-jukebox/pull/14) adds
-  request-page suggestions and the read-only GeniusDJ folder probe.
+- **0.6.0-0.6.2 on the Pi** (#14-#16):
+  - request-page suggestions;
+  - no live versions anywhere;
+  - a `quick_mixes` option (off by default) for DJ-pool short edits;
+  - after a start, autopilot waits up to 3 minutes for the artist searches before repeating.
+- **VirtualDJ's folder tree via the Remote (read-only probe, 2026-11-29 16:50).** Root, with
+  request flag 0 (flag 1 gives a folder's songs, not its subfolders):
+  - **Local Music** `localmusic:`, **Online Music** `onlinemusic:`, **Ideas** `ideas:`,
+    **Stems** `stems:`, **My Lists** `mylists:`.
+  - **Ideas:** AI Prompt `aiprompt:`, Charts `charts:`, **GeniusDJ `geniusdj:` (held 6 songs)**,
+    Ask the DJ `askthedj:`, History `history:`, Filters `filters:`.
+  - **Online Music:** CloudDrive, iDJPool (`idjpool:`, where the "Quick Mix" edits come from),
+    VJ'Pro, Digitrax karaoke, Spotify, Apple Music `applemusic:`, Deezer, TIDAL, SoundCloud,
+    Beatport, Offline Cache `onlinemusic:/cached`.
+  - Next: find out whether GeniusDJ follows the song playing on its own, by reading it at each
+    song change (read-only). If it doesn't, seeding it is a write, so Tony's OK comes first.
   GeniusDJ suggests songs from a seed song; it isn't a search. It's a candidate for autopilot's
   fallbacks, if the Remote protocol can reach its folder (not checked).
 
