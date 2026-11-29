@@ -137,6 +137,7 @@ mains limiter (`Limiter1`) is Off in preset #37 (see Design). No DriveRack chang
 | Plugin instead? | **No** (reviewed 2026-10-25): a VirtualDJ plugin's API is `SendCommand`/`GetInfo` - VDJScript, the same select-then-act limit - and a crash would take VirtualDJ down mid-party. Portability isn't a goal. |
 | Where it runs | **An HA app on the Pi 5** (172.16.0.138). Nothing of ours runs on the MacBook - it only runs VirtualDJ. |
 | Who reaches it | **Internal only, no public URL.** Guests join the guest Wi-Fi. A separate LXC for the request page is a later option, not v1. |
+| Open search (Tony, 2026-11-29) | **Guests can search for any song. Explicit songs are allowed, and no pick needs approval.** This supersedes "Open + approve" in the Song pool row. Proposed source: Apple's catalogue search (the iTunes Search API, free, no key). VirtualDJ's `netsearch://ap<id>` paths use Apple's track ids: on 2026-11-29 Apple's lookup matched all 3 recorded on 2026-10-25. Not yet proven: that VirtualDJ plays an id it hasn't listed in a search first. |
 | Guest page isolation (Tony, 2026-11-28) | **The guest page goes in the app, and Tony accepts the risk.** While the Mosquitto access list has no effect, the app's MQTT login reaches every topic, so a bug in the request page could reach Ring's lock and alarm topics. The kiosk on the house LAN comes first. The alternatives were the page in its own LXC with no broker login, and waiting for [app-mosquitto#6](https://github.com/home-assistant/app-mosquitto/pull/6). |
 | Engine | **VirtualDJ (option A), not Music Assistant** - keep beatmatched Automix, driven by **posing as a VirtualDJ Remote** (add by path, proven 2026-10-25); Network Control as fallback. Every route into VirtualDJ checked 2026-10-25 shares the select-then-act model: Network Control, VirtualDJ Remote (skins run VDJScript), DJCEL's VirtualDJ-API-Python and VirtualDJ-MCP-Server (both thin wrappers over Network Control, GPL-3.0, must run on the MacBook). |
 | Remote protocol | **Tony is OK reverse-engineering the VirtualDJ Remote phone app** - a time-boxed side quest, not on the build's critical path. See below. |
@@ -431,9 +432,16 @@ wiki), so registering a script never runs it.
     `picked_by` "tony".
   - The waits differ per song (3.5-4.9 min), so the folder XML's `length` parses. The form itself
     still isn't recorded.
-  - Found: with Automix off, the page still shows the top of the list as "Playing now" (fix in 0.3.1).
+  - Found: with Automix off, the page still shows the top of the list as "Playing now". Fixed in 0.3.1
+    ([#9](https://github.com/worthingtony/studio841-jukebox/pull/9)), on the Pi since 13:58.
+  - Repeat-on-empty worked live: at 13:52 the log read "every song in the catalogue played within 3 h;
+    repeating the ones played longest ago", and Pet Shop Boys was added as "a repeat".
+  - Gap: *Ran out of songs* resets to off when the app restarts, and stays off until the next top-up.
     With 8 songs and a runway of 6, only 1 song was left for guests to pick.
   - The per-device cap is deferred to the phones step.
+- **Next:** open search (0.4.0), after one live test: add a song to Automix by its Apple id alone.
+  GeniusDJ suggests songs from a seed song; it isn't a search. It's a candidate for autopilot's
+  fallbacks, if the Remote protocol can reach its folder (not checked).
 
 ### Ideas from other jukeboxes and request apps (research, 2026-10-26)
 A web survey: TouchTunes, AMI, Rockbot, Soundtrack, Festify, Spotify Jam, SharePlay, Jukestar,
