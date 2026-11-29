@@ -413,7 +413,14 @@ wiki), so registering a script never runs it.
   - Confirm the `mosquitto-jukebox` 1Password item is saved.
   - Delete the "ZZZ CLAUDE test" playlist.
   - Say whether two decks fixed the volume jumps.
-- **Next build:** the guest step (build order 4), kiosk first, shaped by the research below.
+- **The music ran dry on 2026-11-28.** `party` held 8 songs; by 12:27 all had played within
+  `history_hours` (3), autopilot logged "nothing left to add", and the music stopped at about 12:53.
+  0.3.0 repeats the song played longest ago instead, and adds a *Ran out of songs* sensor in HA.
+- **0.3.0 is built, not deployed:** [studio841-jukebox#8](https://github.com/worthingtony/studio841-jukebox/pull/8).
+  It has the guest request page (build order 4, kiosk first, on port 8842), the Requests switch,
+  repeat-on-empty and the sensor. The TV page and phones come next.
+  - No pick has been sent to VirtualDJ yet. The first live pick needs Tony's OK.
+  - The per-device cap is deferred to the phones step.
 
 ### Ideas from other jukeboxes and request apps (research, 2026-10-26)
 A web survey: TouchTunes, AMI, Rockbot, Soundtrack, Festify, Spotify Jam, SharePlay, Jukestar,
@@ -433,7 +440,7 @@ Also worth weighing:
 - **Refilling credits** (Jukestar) in place of a hard cap, spendable on a play-next bump, refunded when a pick is denied.
 - **Dedications** shown on the TV.
 - **"I'm leaving" removes my picks** (`filedelete` makes that possible).
-- **A curated list of several hundred songs:** 15-20 an hour plus no repeats will exhaust a small list. `party` has 102.
+- **A curated list of several hundred songs:** 15-20 an hour plus no repeats will exhaust a small list. `party` had 102 (2026-10-26), then 8 (2026-11-28), when the music ran dry.
 - **Explicit flags are unreliable** across services. If we filter, decide whether the filter covers autopilot.
 - **Check VirtualDJ's `automixTempoMode`:** "keep BPM" pitches up to ±10%, which interacts with the planner. Not checked.
 
