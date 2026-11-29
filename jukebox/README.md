@@ -439,7 +439,23 @@ wiki), so registering a script never runs it.
   - Gap: *Ran out of songs* resets to off when the app restarts, and stays off until the next top-up.
     With 8 songs and a runway of 6, only 1 song was left for guests to pick.
   - The per-device cap is deferred to the phones step.
-- **Next:** open search (0.4.0), after one live test: add a song to Automix by its Apple id alone.
+- **0.4.0 (open search) and 0.4.1 are on the Pi** (14:22 and 15:36), from
+  [#10](https://github.com/worthingtony/studio841-jukebox/pull/10) and [#11](https://github.com/worthingtony/studio841-jukebox/pull/11).
+  A search through the Pi for "whitney houston" returned 25 songs, with no paths.
+- **A two-song loop, 13:52-15:22.**
+  - What happened: Automix played entries 6 and 7 of a 7-song list, Pet Shop Boys and Donna
+    Summer, back and forth. The app took the top entry for the song playing, so each time one
+    left the list, autopilot re-added it at the bottom. Tony's guest pick sat at entry 2 and never
+    played. The app's status showed it: deck 1 had Donna at entry 6.
+  - Unknown: what moved Automix down its list around 13:50.
+  - The fix: Tony double-clicked the top song, and VirtualDJ removed that song from the list as it
+    started. 0.4.1 now follows the audible deck: it counts from the song playing whether or not
+    that song is still in the list, and warns when entries above it are being skipped.
+  - Checked after the deploy: HA's Now playing matched deck 1 (Paul Lekakis), with 0 skipped.
+- **Seen, not yet asked:** Automix plays every song on deck 1. Deck 2 has held a stopped Lisa
+  Stansfield since the double-click, and before that it was empty. Is two-deck Automix still on?
+- **Next:** the first open-search pick from the iPad. It tests adding a song by its Apple id when
+  VirtualDJ's own search doesn't list it.
   GeniusDJ suggests songs from a seed song; it isn't a search. It's a candidate for autopilot's
   fallbacks, if the Remote protocol can reach its folder (not checked).
 
