@@ -416,7 +416,13 @@ wiki), so registering a script never runs it.
 - **The music ran dry on 2026-11-28.** `party` held 8 songs; by 12:27 all had played within
   `history_hours` (3), autopilot logged "nothing left to add", and the music stopped at about 12:53.
   0.3.0 repeats the song played longest ago instead, and adds a *Ran out of songs* sensor in HA.
-- **0.3.0 is built, not deployed:** [studio841-jukebox#8](https://github.com/worthingtony/studio841-jukebox/pull/8).
+- **0.3.0 is on the Pi** (2026-11-29 13:04), from [studio841-jukebox#8](https://github.com/worthingtony/studio841-jukebox/pull/8), merged.
+  Checked after the update:
+  - the log says "request page on :8842 for 172.16.0.0/24; requests closed";
+  - from the Mac, `/api/state` answered 200, closed, with 6 queued, and `/api/songs` listed 8 songs with no paths;
+  - a request with a foreign `Host` header got 403;
+  - HA has the new *Requests* switch (off) and *Ran out of songs* sensor (off);
+  - the ACL self-check still says OPEN.
   It has the guest request page (build order 4, kiosk first, on port 8842), the Requests switch,
   repeat-on-empty and the sensor. The TV page and phones come next.
   - No pick has been sent to VirtualDJ yet. The first live pick needs Tony's OK.
