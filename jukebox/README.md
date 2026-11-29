@@ -425,7 +425,14 @@ wiki), so registering a script never runs it.
   - the ACL self-check still says OPEN.
   It has the guest request page (build order 4, kiosk first, on port 8842), the Requests switch,
   repeat-on-empty and the sensor. The TV page and phones come next.
-  - No pick has been sent to VirtualDJ yet. The first live pick needs Tony's OK.
+  - **First live guest pick, 2026-11-29 13:49** (Tony, from the iPad, with Automix on). The log read
+    "guest pick: Kim Wilde - You Keep Me Hangin On for tony at 2". It went in at position 2 because
+    Automix had already loaded Donna Summer, and ahead of all 5 autopilot songs. HA's Queue showed
+    `picked_by` "tony".
+  - The waits differ per song (3.5-4.9 min), so the folder XML's `length` parses. The form itself
+    still isn't recorded.
+  - Found: with Automix off, the page still shows the top of the list as "Playing now" (fix in 0.3.1).
+    With 8 songs and a runway of 6, only 1 song was left for guests to pick.
   - The per-device cap is deferred to the phones step.
 
 ### Ideas from other jukeboxes and request apps (research, 2026-10-26)
