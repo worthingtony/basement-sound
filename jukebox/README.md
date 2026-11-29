@@ -461,7 +461,18 @@ wiki), so registering a script never runs it.
   - The order was right: it was Tony's second waiting pick, so it went after his first one (Pet
     Shop Boys, at entry 2), with a flow shift.
   - Still not exercised: adding by Apple id alone, when VirtualDJ's search doesn't list the song.
-  - Cosmetic: the "nothing left to add" warning prints "(runway short by 0)" when the runway is full.
+  - Cosmetic: the "nothing left to add" warning printed "(runway short by 0)" when the runway was
+    full. Fixed in 0.4.2.
+- **0.5.0, wider autopilot, live 16:21.**
+  - At first every artist search found 1 song, the party one. The cause was VirtualDJ's option to
+    search online catalogs only when there are no local results.
+  - Tony turned that off and limited online search to the catalogs he subscribes to, which also
+    keeps Spotify out. After a restart the counts were: Pet Shop Boys, Lisa Stansfield, Donna
+    Summer, Kim Wilde and Paul Lekakis 40 each (the cap), Stacey Q 31, Generation X 4.
+  - First wider pick, 16:27: Stacey Q - He Doesn't Understand ("beyond the catalogue"). *Ran out
+    of songs* cleared.
+- **0.6.0 in review:** [#14](https://github.com/worthingtony/studio841-jukebox/pull/14) adds
+  request-page suggestions and the read-only GeniusDJ folder probe.
   GeniusDJ suggests songs from a seed song; it isn't a search. It's a candidate for autopilot's
   fallbacks, if the Remote protocol can reach its folder (not checked).
 
