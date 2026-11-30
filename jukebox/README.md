@@ -487,6 +487,24 @@ wiki), so registering a script never runs it.
     Beatport, Offline Cache `onlinemusic:/cached`.
   - Next: find out whether GeniusDJ follows the song playing on its own, by reading it at each
     song change (read-only). If it doesn't, seeding it is a write, so Tony's OK comes first.
+- **0.7.0-0.7.4, 2026-11-29 evening** (#18-#22):
+  - **Tabs:** request-page tabs (For you, Charts, Party list).
+  - **Live versions:** filtered out everywhere.
+  - **Artist gap:** 10 songs. It counts songs that already played and is strict while 2+ are queued.
+  - **Autopilot adds only Apple Music ids and local files.**
+  - **HA "Clear skipped songs" button.**
+- **What GeniusDJ and LiveFeedback did:**
+  - GeniusDJ (`geniusdj:` under Ideas; LiveFeedback is `geniusdj:/livefeedback`) does **not**
+    follow the song playing, and a `<filedrop>` into `geniusdj:` through the Remote does **not**
+    seed it. Its 50 songs stayed the Pet Shop Boys results from a manual seed, all unresolved
+    `search://` entries.
+  - LiveFeedback gave nothing playable.
+- **Charts:** none of the chart folders answered a song listing. They're probably folders of
+  sub-charts; still to look at.
+- **Stranded songs, explained:** with remove-played on, 30 unplayed entries piled up above the
+  song playing, 25 of them `netsearch://va` from the artist searches. Automix passes over what it
+  can't stream. Tony set VirtualDJ's sources to Apple Music only (Spotify still listed). The button
+  cleared all 30 at 19:37 ("took 30 of 30"), leaving 0 skipped.
   GeniusDJ suggests songs from a seed song; it isn't a search. It's a candidate for autopilot's
   fallbacks, if the Remote protocol can reach its folder (not checked).
 
