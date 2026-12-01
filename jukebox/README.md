@@ -504,6 +504,19 @@ wiki), so registering a script never runs it.
   that range came out of the list (every Hotspot → internal zone already blocks by itself).
   **First pick from a phone on the guest Wi-Fi: 22:30:51** ("guest pick: The Pointer Sisters -
   Neutron Dance for Tony at 1"). 0.8.1 (trims stray spaces from text options) on the Pi at 22:39.
+  [homelab#110](https://github.com/worthingtony/homelab/pull/110) merged the same night.
+- **The mix in every room, through Music Assistant (2026-11-30, works).** VirtualDJ's Broadcast →
+  **Audio** ("broadcast directly from your computer"; not Radio server, which needs a separate
+  Icecast/Shoutcast server and a Pro Infinity or Monthly licence) serves MP3, 192 kbps, 48 kHz at
+  `http://172.16.0.70:8000/listen.mp3`. The Pi reached it (200, `audio/mpeg`), Tony added it to Music
+  Assistant as a radio station, and it played. Rooms lag the basement by a few seconds, so no Music
+  Assistant speaker in the basement. Don't forward port 8000: virtualdj.com's player page points at
+  the house's public IP while broadcasting. No HA button for now (Tony). Also seen: VirtualDJ's
+  Network Control plugin is listening again, on `*:80` (all of the MacBook's networks).
+- **For you and GeniusDJ:** at every song change on 2026-11-30 LiveFeedback and GeniusDJ gave the
+  same 50 unplayable songs, and the seed drop did nothing. 0.8.2
+  ([studio841-jukebox#25](https://github.com/worthingtony/studio841-jukebox/pull/25)) stops seeding and
+  stops reading them after 3 misses in a row.
 - **What GeniusDJ and LiveFeedback did:**
   - GeniusDJ (`geniusdj:` under Ideas; LiveFeedback is `geniusdj:/livefeedback`) does **not**
     follow the song playing, and a `<filedrop>` into `geniusdj:` through the Remote does **not**
