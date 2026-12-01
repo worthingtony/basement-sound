@@ -502,6 +502,8 @@ wiki), so registering a script never runs it.
   then the welcome page; before the password, the request page didn't load. The catch: the
   portal's post-sign-in restrictions blocked `172.16.0.0/12` ahead of the new firewall rule, so
   that range came out of the list (every Hotspot → internal zone already blocks by itself).
+  **First pick from a phone on the guest Wi-Fi: 22:30:51** ("guest pick: The Pointer Sisters -
+  Neutron Dance for Tony at 1"). 0.8.1 (trims stray spaces from text options) on the Pi at 22:39.
 - **What GeniusDJ and LiveFeedback did:**
   - GeniusDJ (`geniusdj:` under Ideas; LiveFeedback is `geniusdj:/livefeedback`) does **not**
     follow the song playing, and a `<filedrop>` into `geniusdj:` through the Remote does **not**
