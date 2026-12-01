@@ -507,7 +507,9 @@ wiki), so registering a script never runs it.
   [homelab#110](https://github.com/worthingtony/homelab/pull/110) merged the same night.
 - **The mix in every room, through Music Assistant (2026-11-30, works).** VirtualDJ's Broadcast →
   **Audio** ("broadcast directly from your computer"; not Radio server, which needs a separate
-  Icecast/Shoutcast server and a Pro Infinity or Monthly licence) serves MP3, 192 kbps, 48 kHz at
+  Icecast/Shoutcast server and a Pro Infinity or Monthly licence) serves MP3, 48 kHz, at
+  **320 kbps** since Tony changed it that night (a new bitrate takes effect only when the broadcast
+  is stopped and started; every frame read back as 320), at
   `http://172.16.0.70:8000/listen.mp3`. The Pi reached it (200, `audio/mpeg`), Tony added it to Music
   Assistant as a radio station, and it played. Rooms lag the basement by a few seconds, so no Music
   Assistant speaker in the basement. Don't forward port 8000: virtualdj.com's player page points at
