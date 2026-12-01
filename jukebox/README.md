@@ -520,6 +520,12 @@ wiki), so registering a script never runs it.
   ([studio841-jukebox#25](https://github.com/worthingtony/studio841-jukebox/pull/25)) stops seeding and
   stops reading them after 3 misses in a row. On the Pi at 23:01: three reads without seeding
   (the same 50 `search://` songs), then at 23:09:55 "not reading them again until the app restarts".
+- **Overnight 2026-11-30/12-01: 0.9.0 in review** ([studio841-jukebox#27](https://github.com/worthingtony/studio841-jukebox/pull/27), not deployed):
+  - **genres** (Tony: "80s or tech-house"; switch from HA's Genre select or the Jukebox panel);
+  - **the Charts tab from Apple's chart feeds** (Top 50, plus the genre's chart), because
+    VirtualDJ's chart folders never answered through the Remote;
+  - **the Studio 841 logo** on the guest pages, uploaded on the panel and kept in the app's
+    `/data`, not the public repo.
 - **What GeniusDJ and LiveFeedback did:**
   - GeniusDJ (`geniusdj:` under Ideas; LiveFeedback is `geniusdj:/livefeedback`) does **not**
     follow the song playing, and a `<filedrop>` into `geniusdj:` through the Remote does **not**
