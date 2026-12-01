@@ -518,7 +518,8 @@ wiki), so registering a script never runs it.
 - **For you and GeniusDJ:** at every song change on 2026-11-30 LiveFeedback and GeniusDJ gave the
   same 50 unplayable songs, and the seed drop did nothing. 0.8.2
   ([studio841-jukebox#25](https://github.com/worthingtony/studio841-jukebox/pull/25)) stops seeding and
-  stops reading them after 3 misses in a row.
+  stops reading them after 3 misses in a row. On the Pi at 23:01: three reads without seeding
+  (the same 50 `search://` songs), then at 23:09:55 "not reading them again until the app restarts".
 - **What GeniusDJ and LiveFeedback did:**
   - GeniusDJ (`geniusdj:` under Ideas; LiveFeedback is `geniusdj:/livefeedback`) does **not**
     follow the song playing, and a `<filedrop>` into `geniusdj:` through the Remote does **not**
