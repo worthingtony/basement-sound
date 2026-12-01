@@ -138,6 +138,7 @@ mains limiter (`Limiter1`) is Off in preset #37 (see Design). No DriveRack chang
 | Where it runs | **An HA app on the Pi 5** (172.16.0.138). Nothing of ours runs on the MacBook - it only runs VirtualDJ. |
 | Who reaches it | **Internal only, no public URL.** Guests join the guest Wi-Fi. A separate LXC for the request page is a later option, not v1. |
 | Open search (Tony, 2026-11-29) | **Guests can search for any song. Explicit songs are allowed, and no pick needs approval.** This supersedes "Open + approve" in the Song pool row. Proposed source: Apple's catalogue search (the iTunes Search API, free, no key). VirtualDJ's `netsearch://ap<id>` paths use Apple's track ids: on 2026-11-29 Apple's lookup matched all 3 recorded on 2026-10-25. Not yet proven: that VirtualDJ plays an id it hasn't listed in a search first. |
+| Guest access (Tony, 2026-11-30) | **The existing guest Wi-Fi (WSGuest), after its captive portal's password.** A card on the table: 1. a QR that joins the Wi-Fi, 2. the portal password in print, 3. a QR for the request page for anyone already on. After the password, the portal lands every guest on the app's `/welcome` page, which offers **Request a song** while requests are open. Sign-in lasts 30 days ("30 is ok"). The Pi opens to the guest Wi-Fi on TCP 8842 only, after sign-in. Supersedes the 2026-11-29 draft of a separate "Studio 841 Jukebox" Wi-Fi (Tony: "i want this on the existing guest wifi"). Runbook: homelab `jukebox/APPLY.md` step 2 ([homelab#110](https://github.com/worthingtony/homelab/pull/110)); app: 0.8.0 ([studio841-jukebox#23](https://github.com/worthingtony/studio841-jukebox/pull/23)). The HA Jukebox panel links the request page, welcome page and card. Later, maybe: the request page hosted in HA, for HA's UI ("that's for later"). |
 | Guest page isolation (Tony, 2026-11-28) | **The guest page goes in the app, and Tony accepts the risk.** While the Mosquitto access list has no effect, the app's MQTT login reaches every topic, so a bug in the request page could reach Ring's lock and alarm topics. The kiosk on the house LAN comes first. The alternatives were the page in its own LXC with no broker login, and waiting for [app-mosquitto#6](https://github.com/home-assistant/app-mosquitto/pull/6). |
 | Engine | **VirtualDJ (option A), not Music Assistant** - keep beatmatched Automix, driven by **posing as a VirtualDJ Remote** (add by path, proven 2026-10-25); Network Control as fallback. Every route into VirtualDJ checked 2026-10-25 shares the select-then-act model: Network Control, VirtualDJ Remote (skins run VDJScript), DJCEL's VirtualDJ-API-Python and VirtualDJ-MCP-Server (both thin wrappers over Network Control, GPL-3.0, must run on the MacBook). |
 | Remote protocol | **Tony is OK reverse-engineering the VirtualDJ Remote phone app** - a time-boxed side quest, not on the build's critical path. See below. |
@@ -544,7 +545,9 @@ so check which model before borrowing anything there.
 - **Request page in its own LXC** later, so guest Wi-Fi never reaches the Pi.
 
 ### Infra (homelab `jukebox/`)
-- Firewall: **guest VLAN 1922 -> Pi, request port only** ([homelab#98](https://github.com/worthingtony/homelab/issues/98)).
+- Firewall: **guest VLAN 1922 -> Pi, request port only, after the portal's sign-in**, plus the portal's
+  landing page ([homelab#98](https://github.com/worthingtony/homelab/issues/98); runbook in
+  [homelab#110](https://github.com/worthingtony/homelab/pull/110), not yet applied).
   The app never calls the MacBook's :8080: VirtualDJ dials in to the app (2026-10-26). The 401 from HA
   in 0.09 s (2026-10-25) now matters for a different reason. It shows :8080 admits other hosts, and
   the MacBook's wired leg is on IoT 1921 (homelab `jukebox/README.md`).
