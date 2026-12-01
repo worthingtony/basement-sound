@@ -496,8 +496,12 @@ wiki), so registering a script never runs it.
   - **HA "Clear skipped songs" button.**
 - **0.8.0 on the Pi, 2026-11-30 21:44** ([#23](https://github.com/worthingtony/studio841-jukebox/pull/23)):
   the welcome page, the `/qr` card, a cap per phone, and links from HA's Jukebox panel. From the
-  MacBook, `/welcome` and `/qr` answered 200, and the card's QR code rendered. Guests can't reach it
-  yet: the guest Wi-Fi's options and homelab APPLY step 2 come first.
+  MacBook, `/welcome` and `/qr` answered 200, and the card's QR code rendered.
+- **Guests can reach it, 2026-11-30 ~22:30** (homelab APPLY step 2, [homelab#110](https://github.com/worthingtony/homelab/pull/110)).
+  On Tony's iPhone: QR 1 joined WSGuest, the portal password led to "Thanks for visiting 841." and
+  then the welcome page; before the password, the request page didn't load. The catch: the
+  portal's post-sign-in restrictions blocked `172.16.0.0/12` ahead of the new firewall rule, so
+  that range came out of the list (every Hotspot → internal zone already blocks by itself).
 - **What GeniusDJ and LiveFeedback did:**
   - GeniusDJ (`geniusdj:` under Ideas; LiveFeedback is `geniusdj:/livefeedback`) does **not**
     follow the song playing, and a `<filedrop>` into `geniusdj:` through the Remote does **not**
