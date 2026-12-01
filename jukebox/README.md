@@ -494,6 +494,10 @@ wiki), so registering a script never runs it.
   - **Artist gap:** 10 songs. It counts songs that already played and is strict while 2+ are queued.
   - **Autopilot adds only Apple Music ids and local files.**
   - **HA "Clear skipped songs" button.**
+- **0.8.0 on the Pi, 2026-11-30 21:44** ([#23](https://github.com/worthingtony/studio841-jukebox/pull/23)):
+  the welcome page, the `/qr` card, a cap per phone, and links from HA's Jukebox panel. From the
+  MacBook, `/welcome` and `/qr` answered 200, and the card's QR code rendered. Guests can't reach it
+  yet: the guest Wi-Fi's options and homelab APPLY step 2 come first.
 - **What GeniusDJ and LiveFeedback did:**
   - GeniusDJ (`geniusdj:` under Ideas; LiveFeedback is `geniusdj:/livefeedback`) does **not**
     follow the song playing, and a `<filedrop>` into `geniusdj:` through the Remote does **not**
